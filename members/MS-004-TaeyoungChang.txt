@@ -10,8 +10,12 @@
 저자명:
 직함: M.S. Student
 이메일: changtae0329@gmail.com
-# Google Scholar 프로필 주소 — 카드에 링크로 표시되고, 적은 사람만 논문 목록이 OpenAlex에서 자동으로 채워집니다
+# Google Scholar 프로필 주소 — 카드를 누르면 펼쳐지는 상세 패널 맨 위에 링크로 표시되고, 적은 사람만 논문 목록이 OpenAlex에서 자동으로 채워집니다
 스칼라:
+# 개인 홈페이지 주소 — 카드 앞면의 이메일 옆에 Homepage 링크로 표시 (없으면 비워 둠)
+홈페이지:
+# GitHub 주소 — 상세 패널 맨 위에 Google Scholar 와 한 줄로 표시 (없으면 비워 둠)
+깃허브:
 키워드: Robot vision, Manipulation, Tactile sensor
 
 # 아래 칸들은 카드를 클릭하면 펼쳐지는 상세 패널입니다 (소개 → 창업 → 논문 → 특허 → 수상 순). 전부 비우면 패널이 생기지 않습니다.

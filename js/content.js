@@ -137,7 +137,7 @@ async function manifestFromApi() {
 
 /* ---- 구성원 ----
    반환: { PHD:[], DR:[], DRMS:[], MS:[], MSBS:[], BS:[], INT:[], ALU:[] } */
-const MEMBER_KEYS = ["이름", "한글", "직함", "이메일", "키워드", "소개", "창업", "창업내용", "논문", "특허", "수상", "학위", "현재", "태그", "저자명", "스칼라"];
+const MEMBER_KEYS = ["이름", "한글", "직함", "이메일", "키워드", "소개", "창업", "창업내용", "논문", "특허", "수상", "학위", "현재", "태그", "저자명", "스칼라", "홈페이지", "깃허브"];
 let membersPromise = null;
 function loadMembers() {
   return membersPromise ??= (async () => {
@@ -158,6 +158,8 @@ function loadMembers() {
         role: t["직함"] || DEFAULT_ROLE[e.prefix] || "",
         degree: t["학위"] || "", now: t["현재"] || "",
         email: t["이메일"] || "", scholar: t["스칼라"] || "", interests: t["키워드"] || "", bio: t["소개"] || "",
+        // 링크: 홈페이지는 카드 앞면(이메일 옆), 스칼라·깃허브는 상세 패널 맨 위 한 줄
+        homepage: t["홈페이지"] || "", github: t["깃허브"] || "",
         // 창업: "회사명 — 역할" 한 줄 + 창업내용: 항목들 → 상세 패널의 Startup 칸 (논문 위)
         startup: t["창업"] || "", startupItems: t["창업내용"] || [],
         pubs: t["논문"] || [], patents: t["특허"] || [], awards: t["수상"] || [],
