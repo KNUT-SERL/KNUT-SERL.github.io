@@ -7,7 +7,7 @@
 
 /* 캐시 갱신용 버전 문자열 — 파일을 고쳤는데 사이트가 옛 내용을 보여주면 숫자를 올리세요.
    (HTML 안의 ?v=7 도 같은 숫자로 함께 올려 주면 됩니다.) */
-const ASSET_V = "?v=36";
+const ASSET_V = "?v=37";
 
 const MENU = [
   ["index.html", "Home"],
@@ -218,8 +218,27 @@ function renderMemberPage(groups, subgroups, wrapId, emptyMsg) {
   renderMembers(list, `${wrapId}-list`, emptyMsg);
 }
 
+/* ---- 외부 링크 주소 정리 ----
+   https:// 를 빼먹고 적어도(예: github.com/abc) 동작하도록 앞에 붙여 줍니다.
+   http/https 가 아닌 주소(javascript: 등)는 쓰지 않습니다. */
+function webUrl(u) {
+  const v = String(u || "").trim();
+  if (!v) return "";
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return "";
+  return "https://" + v.replace(/^\/+/, "");
+}
+/* 상세 패널 맨 위: Google Scholar · GitHub (프로필 '스칼라:' · '깃허브:') */
+function profileLinksHtml(s) {
+  const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return [
+    webUrl(s.scholar) ? `<a href="${esc(webUrl(s.scholar))}" target="_blank" rel="noopener">Google Scholar</a>` : "",
+    webUrl(s.github) ? `<a href="${esc(webUrl(s.github))}" target="_blank" rel="noopener">GitHub</a>` : ""
+  ].filter(Boolean).join(" · ");
+}
+
 /* ---- 멤버 카드 렌더링 (professor 제외 각 멤버 페이지에서 사용) ----
-   bio / pubs / awards 중 하나라도 있으면, 마우스를 올렸을 때(모바일은 터치)
+   스칼라·깃허브 링크나 bio / pubs / awards 중 하나라도 있으면, 클릭(모바일은 터치)했을 때
    카드 아래로 상세 패널이 자연스럽게 펼쳐집니다. */
 function renderMembers(list, elId, emptyMsg) {
   const el = document.getElementById(elId);
@@ -246,9 +265,10 @@ function renderMembers(list, elId, emptyMsg) {
     return `<h4>Startup</h4><p class="startup">${line}</p>${s.startupItems?.length ? `<ul>${s.startupItems.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}`;
   }
   function detailHtml(s, auto = []) {
-    const pubs = pubsHtml(s, auto), startup = startupHtml(s);
-    if (!s.bio && !startup && !pubs && !s.patents?.length && !s.awards?.length) return "";
+    const pubs = pubsHtml(s, auto), startup = startupHtml(s), profiles = profileLinksHtml(s);
+    if (!profiles && !s.bio && !startup && !pubs && !s.patents?.length && !s.awards?.length) return "";
     return `<div class="detail">
+      ${profiles ? `<p class="links">${profiles}</p>` : ""}
       ${s.bio ? `<h4>Research</h4><p>${s.bio}</p>` : ""}
       ${startup}
       ${pubs}
@@ -258,10 +278,10 @@ function renderMembers(list, elId, emptyMsg) {
         <ul>${s.awards.map(a => `<li>${a}</li>`).join("")}</ul>` : ""}
     </div>`;
   }
-  /* 이메일 · Google Scholar(프로필 '스칼라:') 링크 줄 */
+  /* 카드 앞면: 이메일 · Homepage(프로필 '홈페이지:') — 홈페이지가 없으면 이메일만 */
   const linksHtml = s => [
     s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : "",
-    s.scholar ? `<a href="${esc(s.scholar)}" target="_blank" rel="noopener">Google Scholar</a>` : ""
+    webUrl(s.homepage) ? `<a href="${esc(webUrl(s.homepage))}" target="_blank" rel="noopener">Homepage</a>` : ""
   ].filter(Boolean).join(" · ");
 
   el.innerHTML = list.length ? list.map(s => {

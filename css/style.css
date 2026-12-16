@@ -188,6 +188,7 @@ img { max-width: 100%; }
   text-transform: uppercase; letter-spacing: 1px; margin: 14px 0 6px;
 }
 .person .detail p { font-size: 13.5px; color: var(--ink); }
+.person .detail p.links { font-size: 13.5px; color: var(--sub); margin-top: 2px; }   /* Google Scholar · GitHub (패널 맨 위) */
 .person .detail p.startup b { font-weight: 700; }                    /* 창업 회사명 */
 .person .detail p.startup + ul { margin-top: 2px; }
 .person .detail ul { list-style: none; }
